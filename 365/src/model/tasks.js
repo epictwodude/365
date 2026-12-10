@@ -1,5 +1,6 @@
 import {makeIdea} from './ideas.js'
 import { todayStr } from './state.js'
+import { RHYTHMS } from './constants.js'
 
 export function taskRows(state, day){
     const todayTasks = day.taskIds
@@ -33,7 +34,11 @@ export function addTask(state, data){
         rhythm : data.rhythm,
         added : todayStr(),
         source : "me",
-        userId : "me"
+        userId : "me",
+        pinDay: null, 
+        onDate: null, 
+        lastSeen: null, 
+        archived: false
     }
 
     const newIdeas = [...state.ideas, idea]
@@ -57,7 +62,11 @@ export function spinTask(state, winnerId){
         rhythm : idea.defaultRhythm,
         added : todayStr(),
         source : "spin",
-        userId : "me"
+        userId : "me",
+        pinDay: null, 
+        onDate: null, 
+        lastSeen: null, 
+        archived: false
     }
 
     const newTasks = [...state.tasks, newTask]
@@ -65,4 +74,25 @@ export function spinTask(state, winnerId){
     const newDay = {...today, taskIds : todayTasks, spunTaskId : newTask.taskId}
     const newDays = [...state.days.slice(0, -1), newDay]
     return {...state, tasks : newTasks, days : newDays}
+}
+
+export function deleteTask(state, taskId){
+    const task = state.tasks.find((task) => task.taskId === taskId)
+    if (!task) return state
+    const updatedTask = {...task, archived : true}
+    const newTasks = [...state.tasks.filter((task) => task.taskId !== taskId), updatedTask]
+    const newDay = {...state.days.at(-1), taskIds : state.days.at(-1).taskIds.filter((task) => task !== taskId), doneIds : state.days.at(-1).doneIds.filter((task) => task !== taskId)}
+    const newDays = [...state.days.slice(0, -1), newDay]
+    return {...state, tasks: newTasks, days : newDays}
+}
+
+export function updateRhythm(state, taskId, rhythm){
+    if (!RHYTHMS.includes(rhythm)){
+        console.warn("Unknown Rhythm")
+        return state
+    }
+    const tasks = state.tasks.map((task) => {
+        return (task.taskId === taskId) ?  {...task, rhythm : rhythm} :  task
+    })
+    return {...state, tasks : tasks}
 }

@@ -19,9 +19,10 @@ export function nextDay(state){
         dayId : crypto.randomUUID(), 
         dayNumber : yest.dayNumber + 1, 
         date : todayStr(),
-        taskIds : state.tasks.map((task) => task.taskId), 
+        taskIds : state.tasks.filter((task) => !task.archived).map((task) => task.taskId), 
         doneIds : [], 
-        spunTaskId : null
+        spunTaskId : null,
+        sliceIds: null
     }
 
 

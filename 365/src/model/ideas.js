@@ -15,7 +15,9 @@ export function makeIdea(data){
 }
 
 export function pickSlices(state){
-    const ideas = state.ideas.filter((idea) => !(state.tasks.find((task) => task.ideaId === idea.ideaId)))
+    //const ideas = state.ideas.filter((idea) => !(state.tasks.find((task) => task.ideaId === idea.ideaId)))
+    const existing = new Set(state.tasks.map((task) => task.ideaId))
+    const ideas = state.ideas.filter((idea) => !(existing.has(idea.ideaId)))
     const shuffled = shuffle(ideas)
     if (shuffled.length <= 12) return shuffled
     return shuffled.slice(0, 12)

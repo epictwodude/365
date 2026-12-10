@@ -36,13 +36,13 @@ function AddTaskForm({onAddTask}){
 
             <div className="d-flex gap-2">
                 <select className="form-select" aria-label="Label" value={taskLabel} onChange={(e)=>setTaskLabel(e.target.value)}>
-                    {[...LABELS].map((label) => (
+                    {[LABELS].map((label) => (
                         <option value={label} key={label}>{toTitleCase(label)}</option>
                     ))}
                 </select>
 
                 <select className="form-select" aria-label="Rhythm" value={rhythmLabel} onChange={(e)=>setRhythmLabel(e.target.value)}>
-                    {[...RHYTHMS].map((rhythm) => (
+                    {[RHYTHMS].map((rhythm) => (
                         <option value={rhythm} key={rhythm}>{toTitleCase(rhythm)}</option>
                     ))}
                 </select>

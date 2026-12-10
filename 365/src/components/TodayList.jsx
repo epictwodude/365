@@ -1,6 +1,6 @@
 import TaskRow from './TaskRow.jsx'
 
-function TodayList({tasks, doneIds, onToggleDone}){
+function TodayList({tasks, doneIds, onToggleDone, onDeleteTask, onUpdateRhythm}){
     if (tasks.length === 0) {
         return <p className="text-muted small">No tasks yet. Spin the wheel or add one below.</p>
     }
@@ -8,7 +8,7 @@ function TodayList({tasks, doneIds, onToggleDone}){
     return (
         <ul className="list-group mb-3">
             {tasks.map((task)=>(
-                <TaskRow task={task} key={task.taskId} doneIds = {doneIds} onToggleDone={onToggleDone}/>
+                <TaskRow task={task} key={task.taskId} doneIds = {doneIds} onToggleDone={onToggleDone} onDeleteTask={onDeleteTask} onUpdateRhythm={onUpdateRhythm}/>
             ))}
         </ul>
     )

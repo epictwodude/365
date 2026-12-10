@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
 import {todayStr, freshState, loadState, saveState} from './model/state.js'
-import {taskRows, taskIdea, addTask, spinTask} from './model/tasks.js'
+import {taskRows, taskIdea, addTask, spinTask, deleteTask, updateRhythm} from './model/tasks.js'
 import {toggleDone, nextDay} from './model/days.js'
 import { pickSlices } from './model/ideas.js'
 
@@ -34,8 +34,16 @@ function App(){
     setAppState((prev)=>addTask(prev, data))
   }
 
+  function handleDeleteTask(id){
+    setAppState((prev)=>deleteTask(prev, id))
+  }
+
   function handleNextDay(){
     setAppState((prev)=>nextDay(prev))
+  }
+
+  function handleUpdateRhythm(taskId, rhythm){
+    setAppState((prev)=>updateRhythm(prev, taskId, rhythm))
   }
 
   const doneCount = today.doneIds.length
@@ -64,7 +72,7 @@ function App(){
       <section className="card shadow-sm mb-3">
         <div className="card-body">
           <h2 className="h5 mb-3">Today</h2>
-          <TodayList tasks={taskRows(appState, today)} doneIds = {today.doneIds} onToggleDone = {handleToggleTask}/>
+          <TodayList tasks={taskRows(appState, today)} doneIds = {today.doneIds} onToggleDone = {handleToggleTask} onDeleteTask = {handleDeleteTask} onUpdateRhythm={handleUpdateRhythm}/>
           <AddTaskForm onAddTask={handleAddTask}/>
         </div>
       </section>

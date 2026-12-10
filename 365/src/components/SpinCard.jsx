@@ -51,8 +51,6 @@ function SpinCard({ slices, hasSpun, spunName, onSpin }){
         if (spinning) return
         const index = Math.floor(Math.random() * count)
         const sliceCentre = (index + 0.5) * sliceAngle
-        // Turn the wheel so that slice's centre ends up under the pointer at the top,
-        // plus 5 full turns so it actually looks like a spin
         const fullTurnsSoFar = rotation - (rotation % 360)
         setRotation(fullTurnsSoFar + 360 * 5 + (360 - sliceCentre))
         setWinner(slices[index])
